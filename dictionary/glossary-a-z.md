@@ -1,0 +1,67 @@
+# Glossary A–Z — Xgo Banking Smart Contracts Suite
+
+Plain-English definitions of the terms used across the 10 contracts in this suite. Amounts are in **AUD cents** (1 AUD = 100 cents); interest is in **basis points per annum** (1 bp = 0.01%). **Unaudited / educational / demo only — no real funds, no real customer data, no APRA / AUSTRAC / ASIC / RBA authorisation or approval, no AFSL claimed.**
+
+- **Account** — a bank account record: an id, a holder address, a BSB hash, an account-number hash, an account type, a status, a balance in AUD cents, and open/close timestamps. See 01 — Accounts.
+- **Account type** — `Transaction`, `Savings`, `TermDeposit`, `Offset`, `Business`. See 01 — Accounts.
+- **Accrued interest** — interest earned over time and credited to a balance, tracked as a running total. See 04 — Savings; 03 — Loans.
+- **AFSL (Australian Financial Services Licence)** — the licence ASIC issues to Australian financial services providers. This suite holds no AFSL and claims none.
+- **AML (anti-money laundering)** — rules and processes to detect and prevent money laundering. See 06 — Compliance.
+- **APRA (Australian Prudential Regulation Authority)** — the Australian regulator that supervises banks, insurers and superannuation funds. Named in docs only; this suite is not APRA authorised or approved.
+- **Arbiter** — the bank-appointed address that resolves an escrow dispute. See 08 — Escrow.
+- **ASIC (Australian Securities and Investments Commission)** — the Australian corporate, markets and financial services regulator. Named in docs only; this suite is not ASIC authorised or approved.
+- **At-call savings** — a savings account with no lock period: withdrawals are allowed at any time. See 04 — Savings.
+- **Audit entry** — one append-only record in the audit log: category, reference id, record hash, note hash, supersedes id, recorder, timestamp. See 10 — Audit.
+- **Audit trail** — the ordered, permanent list of note hashes attached to a compliance case. See 06 — Compliance.
+- **AUSTRAC (Australian Transaction Reports and Analysis Centre)** — Australia's financial intelligence agency and AML/CTF regulator. Reporting references (TTR / SMR) are opaque hashes only. This suite is not AUSTRAC authorised or approved.
+- **Basis point (bp)** — one hundredth of a percent (1 bp = 0.01%). Interest rates in this suite are quoted in basis points per annum, e.g. 650 bp = 6.50% p.a.
+- **BPAY** — an Australian bill-payment method. One of the payment methods in 02 — Payments.
+- **BSB (Bank-State-Branch)** — the 6-digit number identifying an Australian bank branch. Stored on-chain only as a `keccak256` hash, never raw.
+- **Card** — a debit, credit or prepaid card record: id, account id, holder, card-reference hash, type, status, daily limit, timestamps. See 07 — Cards.
+- **Card-reference hash** — `keccak256` of the off-chain card reference. The card number, PIN and CVV are never stored on-chain.
+- **Case** — a compliance case: AML flag, sanctions screening, threshold transaction report, suspicious matter report, or fraud investigation. See 06 — Compliance.
+- **Compliance officer** — the role that opens and manages compliance cases. See 06 — Compliance.
+- **Counterparty hash** — a hash of the off-chain counterparty bank reference for an interbank settlement. See 09 — Treasury.
+- **Credit card** — a card type in 07 — Cards; spending is recorded as a ledger entry, not real credit.
+- **Daily limit** — the maximum AUD cents an account may send (02 — Payments) or a card may spend (07 — Cards) in a calendar day. 0 means no limit set.
+- **Debit card** — a card type in 07 — Cards, linked to an account.
+- **Default** — a loan status reached after three missed scheduled repayments. See 03 — Loans.
+- **Direct credit / direct debit** — Australian payment methods (e.g. salary credits, automatic bill debits). See 02 — Payments.
+- **Disbursement** — the step where an approved loan is recorded as paid out (funds move off-chain). See 03 — Loans.
+- **Dispute** — a funded escrow challenged by the buyer or seller; held until the arbiter resolves it. See 08 — Escrow.
+- **Document hash** — `keccak256` of an off-chain identity document. The document itself is never stored. See 05 — KYC.
+- **Escrow** — funds held by a third party (here, recorded by the bank) until agreed conditions are met, then released to the seller or refunded to the buyer. See 08 — Escrow.
+- **Freeze** — stopping an account from deposits/withdrawals, e.g. for suspected fraud or a court order. See 01 — Accounts.
+- **Interest rate (basis points p.a.)** — the annual interest rate in basis points; simple interest = balance × rate (bp) × days ÷ (365 × 10,000).
+- **KYC (Know Your Customer)** — identity verification of a customer, required under the AML/CTF Act. Recorded here as hashes only, with a verification status and expiry. See 05 — KYC.
+- **Liquidity** — whether the treasury's reserves meet its minimum target (`isLiquiditySufficient`). See 09 — Treasury.
+- **Loan** — a borrowing record: principal, rate, term, outstanding balance, repayments, missed payments. See 03 — Loans.
+- **Lock period** — a term-deposit style period during which savings withdrawals are blocked until maturity. See 04 — Savings.
+- **Minimum reserves** — the treasury's target minimum AUD cents held in reserve. See 09 — Treasury.
+- **Offset account** — an Australian account type linked to a home loan, where the balance offsets loan interest. See 01 — Accounts.
+- **Osko** — Australia's real-time payment service (via the New Payments Platform). One of the payment methods in 02 — Payments.
+- **Outstanding balance** — principal plus accrued interest still owed on a loan. See 03 — Loans.
+- **Payment** — a transfer record between two account ids, with a method, status and settlement reference. See 02 — Payments.
+- **Payee-reference hash** — a hash of the off-chain payee reference (e.g. a BPAY reference). Raw payee details are never stored.
+- **Per-payment limit** — the maximum AUD cents for a single payment. 0 means no limit set. See 02 — Payments.
+- **Prepaid card** — a card type in 07 — Cards, loaded with a set amount.
+- **Principal** — the amount borrowed on a loan, in AUD cents. See 03 — Loans.
+- **RBA (Reserve Bank of Australia)** — Australia's central bank. Settlement references here are RITS-style opaque hashes; this suite is not RBA authorised or approved.
+- **Record hash** — `keccak256` of an off-chain record snapshot, stored in the audit log so the snapshot can later be verified. See 10 — Audit.
+- **Reference id** — an opaque id (hash) pointing at a source record in the audit log. See 10 — Audit.
+- **Repayment** — a recorded payment against a loan's outstanding balance. See 03 — Loans.
+- **Report-reference hash** — an opaque hash of an off-chain AUSTRAC / screening report reference (e.g. TTR / SMR). Never customer details or narrative. See 06 — Compliance.
+- **Reserves** — the total AUD cents recorded as held in the bank treasury. See 09 — Treasury.
+- **RITS (Reserve Bank Information and Transfer System)** — the RBA's real-time gross settlement system. Settlement references here are opaque RITS-style hashes. See 09 — Treasury.
+- **Sanctions screening** — checking a customer or transaction against sanctions lists; outcomes are recorded as a compliance case. See 06 — Compliance.
+- **Savings account** — an interest-bearing account linked to a bank account, optionally with a lock period. See 04 — Savings.
+- **Settlement** — an interbank settlement record: counterparty hash, RITS-reference hash, amount, status. See 09 — Treasury.
+- **Settlement-reference hash** — an opaque RBA / RITS-style reference hash recorded when a payment or settlement completes. See 02 — Payments; 09 — Treasury.
+- **SMR (suspicious matter report)** — an AUSTRAC report for a suspicious matter; referenced only by an opaque hash. See 06 — Compliance.
+- **Supersede** — to correct an audit entry by recording a new entry that points at the earlier one; the earlier entry stays on-chain. See 10 — Audit.
+- **Term deposit** — an Australian account/savings type with a fixed term and a lock period. See 01 — Accounts; 04 — Savings.
+- **TFN (Tax File Number)** — an Australian tax identifier. **Never stored on-chain, in any contract in this suite.**
+- **Threshold transaction report (TTR)** — an AUSTRAC report for a cash transaction at or above the A$10,000 threshold; referenced only by an opaque hash. See 06 — Compliance.
+- **Transaction (card)** — a recorded card spend: card id, merchant hash, amount in AUD cents, timestamp, declined flag. See 07 — Cards.
+- **Treasurer** — the role that manages treasury reserves and settlements. See 09 — Treasury.
+- **Verification status** — a KYC record's state: `NotStarted`, `Pending`, `Verified`, `Expired`, `Rejected`. See 05 — KYC.
