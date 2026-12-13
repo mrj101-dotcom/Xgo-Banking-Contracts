@@ -1,3 +1,5 @@
+© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.
+
 # Xgo Banking Smart Contracts Suite — Index
 
 10 original contracts, Solidity `^0.8.20`, compile-checked clean with solc 0.8.26 (10/10 pass, 0 warnings). **Unaudited / educational / demo only — testnet first, no mainnet deployment, no real banking licence, not APRA / AUSTRAC / ASIC / RBA authorised or approved, no real funds or real customer data.**

@@ -1,3 +1,5 @@
+© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.
+
 # Xgo Banking Smart Contracts Suite — Australian Banking
 
 A suite of **10 original Solidity smart contracts** covering Australian banking use cases — accounts, payments, loans, savings, KYC, compliance / AML, cards, escrow, treasury, and an immutable audit log.
@@ -80,3 +82,7 @@ Requires solc **0.8.26**. The binary used for this suite is at `/tmp/solc-0.8.26
 ## Disclaimer
 
 Unaudited, educational, demo only. Test on a testnet before any real funds — and do not use real funds or real customer data with this suite at all. No mainnet deployment. No real banking licence. Not APRA / AUSTRAC / ASIC / RBA authorised or approved. No AFSL is claimed. Nothing here is financial, legal or tax advice; Australian banking law (including the AML/CTF Act and APRA prudential standards) requires licensed, regulated institutions — get proper legal advice before building anything real.
+
+## Contribute
+
+Want to help add to this project? See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are welcome via pull request and are licensed to Joel Garland / Xgo — see CONTRIBUTING.md for details.
